@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discord Clone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Экран входа -->
+<div class="login-screen" id="login-screen">
+  <div class="login-card">
+    <h1>Discord Clone</h1>
+    <p>Введи свой ник чтобы зайти</p>
+    <input type="text" id="login-name" placeholder="Твой ник" maxlength="20" autocomplete="off">
+    <button id="login-btn">Войти</button>
+  </div>
+</div>
+
+<!-- Основное приложение -->
+<div class="app" id="app" style="display:none">
+  <div class="server-list">
+    <div class="server-icon home active">D</div>
+    <div class="divider"></div>
+    <div class="server-icon">🎮</div>
+    <div class="server-icon">🔥</div>
+  </div>
+
+  <div class="channel-panel">
+    <div class="server-header">
+      <span>Test Server</span>
+      <span class="chevron">⌄</span>
+    </div>
+    <div class="channels">
+      <div class="category">Текстовые</div>
+      <div class="channel active" data-ch="general"># general</div>
+      <div class="channel" data-ch="memes"># memes</div>
+      <div class="channel" data-ch="music"># music</div>
+
+      <div class="category">Голосовые</div>
+      <div class="voice-channel" data-ch="voice-general">
+        <span class="vol-icon">🔊</span> General
+        <div class="voice-users" id="voice-users-general"></div>
+      </div>
+      <div class="voice-channel" data-ch="voice-chill">
+        <span class="vol-icon">🔊</span> Chill
+        <div class="voice-users" id="voice-users-chill"></div>
+      </div>
+    </div>
+
+    <div class="user-panel" id="user-panel">
+      <div class="avatar" id="my-avatar">A</div>
+      <div class="user-info">
+        <div class="username" id="my-name">Alpha</div>
+        <div class="status" id="my-status">Online</div>
+      </div>
+      <div class="controls">
+        <span id="btn-mute" title="Mute">🎤</span>
+        <span id="btn-settings" title="Settings">⚙️</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-panel">
+    <div class="chat-header">
+      <span class="hash">#</span>
+      <span id="chat-title">general</span>
+    </div>
+    <div class="messages" id="messages"></div>
+    <div class="chat-input-wrap">
+      <input type="text" id="chat-input" placeholder="Написать сообщение..." autocomplete="off">
+      <div class="input-actions">
+        <span class="emoji-btn" id="emoji-btn">😊</span>
+        <div class="send-btn" id="send-btn">➤</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="members-panel" id="members-panel"></div>
+</div>
+
+<div class="modal-overlay" id="profile-modal">
+  <div class="modal">
+    <h2>Профиль</h2>
+    <label>Имя</label>
+    <input type="text" id="edit-name" maxlength="20">
+    <label>Статус</label>
+    <input type="text" id="edit-status" maxlength="30">
+    <label>Цвет аватарки</label>
+    <input type="color" id="edit-color" value="#5865f2">
+    <div class="modal-actions">
+      <button class="btn-secondary" id="modal-cancel">Отмена</button>
+      <button class="btn-primary" id="modal-save">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="emoji-picker" id="emoji-picker">
+  <span class="emoji">😊</span>
+  <span class="emoji">😂</span>
+  <span class="emoji">🔥</span>
+  <span class="emoji">❤️</span>
+  <span class="emoji">👍</span>
+  <span class="emoji">🎮</span>
+  <span class="emoji">🎵</span>
+  <span class="emoji">🚀</span>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
